@@ -117,6 +117,45 @@ The project successfully builds a working intrusion detection workflow.
 
 The Random Forest model is currently the stronger binary classifier because it reduces missed attacks significantly compared with Logistic Regression.
 
+## Federated Learning Simulation
+
+The project also includes a simple Federated Learning simulation in:
+
+```text
+federated_intrusion_detection_simulation.ipynb
+```
+
+This notebook converts the centralized binary intrusion detection workflow into a simulated factory-based setup.
+
+The training data is split into five factory-like clients:
+
+- Factory A
+- Factory B
+- Factory C
+- Factory D
+- Factory E
+
+Each factory trains a lightweight local neural network on its own data. The local model weights are then aggregated using FedAvg to update a shared global model.
+
+The simulation runs five federated training rounds and evaluates the global model after each round using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion matrix
+- False negatives
+
+False negatives are highlighted because they represent attack traffic incorrectly predicted as normal.
+
+The final federated model is saved as:
+
+```text
+federated_intrusion_detection_model.pkl
+```
+
+This is a simulation only. The data is partitioned locally to represent factory clients; no real distributed communication, secure aggregation, or differential privacy is implemented yet.
+
 ## Future Improvements
 
 Possible next improvements:
